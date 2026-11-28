@@ -1,0 +1,10 @@
+tensorflow>=2.16
+numpy<2
+opencv-contrib-python
+mediapipe==0.10.14
+pillow
+scikit-learn
+matplotlib
+kagglehub
+
+flask>=3.0
