@@ -1,0 +1,35 @@
+Akurasi uji: 0.876
+Akurasi seimbang: 0.862
+Akurasi validasi terbaik: 0.904
+Akurasi validasi (model final): 0.904
+Top-3 accuracy: 0.952
+
+Laporan per kelas (precision, recall, F1-score):
+                             precision    recall  f1-score   support
+
+            Aceh_Pintu_Aceh       0.50      0.67      0.57         6
+                Bali_Barong       0.90      0.90      0.90        20
+                 Bali_Merak       0.56      1.00      0.71         5
+            DKI_Ondel_Ondel       1.00      0.94      0.97        18
+     Jawa_Barat_Megamendung       1.00      0.95      0.98        21
+           Jawa_Timur_Pring       0.82      0.95      0.88        19
+           Kalimantan_Dayak       0.94      0.80      0.86        20
+              Lampung_Gajah       0.80      0.67      0.73         6
+         Madura_Mataketeran       0.95      0.95      0.95        20
+                Maluku_Pala       1.00      0.67      0.80         6
+                NTB_Lumbung       0.62      0.83      0.71         6
+                Papua_Asmat       0.86      1.00      0.92         6
+          Papua_Cendrawasih       1.00      0.65      0.79        20
+                 Papua_Tifa       0.71      0.83      0.77         6
+                Solo_Parang       1.00      1.00      1.00        26
+   Sulawesi_Selatan_Lontara       0.90      0.86      0.88        21
+Sumatera_Barat_Rumah_Minang       0.95      0.95      0.95        20
+   Sumatera_Utara_Boraspati       0.67      1.00      0.80         6
+          Yogyakarta_Kawung       0.78      0.95      0.86        19
+                      celup       0.93      0.87      0.90        15
+                     ceplok       0.73      0.53      0.62        15
+                     insang       0.93      1.00      0.97        14
+
+                   accuracy                           0.88       315
+                  macro avg       0.84      0.86      0.84       315
+               weighted avg       0.89      0.88      0.88       315
