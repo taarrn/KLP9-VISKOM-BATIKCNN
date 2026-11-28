@@ -31,3 +31,20 @@ Diuji pada 320 gambar (16 per kelas) dari 20 kelas motif.
 Laporan lengkap per kelas ada di `model/laporan.txt`, grafik latih di `model/kurva.png`, dan confusion matrix di `model/confusion_matrix.png`.
 
 **20 motif yang dikenali:** Pintu Aceh, Barong, Merak (Bali), Ondel-ondel, Megamendung, Pring, Dayak, Gajah (Lampung), Mataketeran, Pala, Lumbung, Asmat, Cendrawasih, Tifa, Parang Solo, Lontara, Rumah Minang, Boraspati, Kawung, Parang Yogyakarta.
+
+## Cara menjalankan
+
+Butuh Python 3.10 sampai 3.12 (TensorFlow dan MediaPipe belum cocok dengan versi yang lebih baru).
+
+```bash
+pip install -r requirements.txt
+python app.py
+```
+
+Browser terbuka sendiri di **http://localhost:5050**. Kalau port itu terpakai, aplikasi memilih port berikutnya dan menuliskannya di terminal. Hentikan dengan `Ctrl+C`.
+
+Catatan:
+
+- Folder `model/` harus ada di samping `app.py`. Isinya `batik_model.keras`, `kelas.json`, dan `pose_landmarker_full.task`.
+- Kamera di browser hanya jalan lewat `localhost`. Izinkan akses kamera saat diminta.
+- Untuk coba baju, bahu sampai pinggul harus terlihat di foto. Foto tegak lurus dari depan memberi hasil terbaik.
