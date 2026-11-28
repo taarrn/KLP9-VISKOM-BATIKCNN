@@ -16,3 +16,18 @@ Aplikasi website lokal untuk **mengenali motif batik dari foto kain** dan **menc
 | Pengolahan gambar | OpenCV, NumPy, Pillow |
 | Server | Flask (Python) |
 | Tampilan | HTML, CSS, JavaScript biasa. Font Crimson Text dan DM Sans dibundel di `static/fonts` |
+
+## Hasil model
+
+Diuji pada 320 gambar (16 per kelas) dari 20 kelas motif.
+
+| Metrik | Nilai |
+|---|---|
+| Akurasi uji | 92,8% |
+| Akurasi seimbang | 92,8% |
+| Akurasi validasi terbaik | 94,7% |
+| Top-3 accuracy | 97,2% |
+
+Laporan lengkap per kelas ada di `model/laporan.txt`, grafik latih di `model/kurva.png`, dan confusion matrix di `model/confusion_matrix.png`.
+
+**20 motif yang dikenali:** Pintu Aceh, Barong, Merak (Bali), Ondel-ondel, Megamendung, Pring, Dayak, Gajah (Lampung), Mataketeran, Pala, Lumbung, Asmat, Cendrawasih, Tifa, Parang Solo, Lontara, Rumah Minang, Boraspati, Kawung, Parang Yogyakarta.
