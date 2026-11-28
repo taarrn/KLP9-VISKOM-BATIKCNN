@@ -61,6 +61,7 @@ kain.py               membersihkan foto kain jadi ubin motif yang bisa diulang
 motif_info.py         nama, asal, makna, dan sumber tiap motif
 latih.py              melatih model
 data_bersih.py        membersihkan dataset: gabung kelas ganda, buang duplikat
+bagi_ulang.py         membagi ulang data jadi 70/15/15 per kelas
 evaluasi_lapangan.py  menguji model pada foto lapangan di luar data latih
 model/                model terlatih, laporan, dan grafik evaluasi
 data/                 data latih
@@ -79,3 +80,22 @@ python latih.py --max-per-class 200 --output model_kandidat
 Alur latih: gabung kelas ganda, buang gambar yang pikselnya identik, augmentasi saat latih, latih kepala klasifikasi (25 epoch), lalu fine-tuning lapisan atas MobileNetV2 (15 epoch) dengan label smoothing 0,1 dan bobot kelas.
 
 Untuk menguji pada foto lapangan sendiri, siapkan satu subfolder per motif, lalu jalankan `python evaluasi_lapangan.py`. Folder bernama `bukan_batik` atau `unknown` dihitung sebagai input yang seharusnya tidak dikenali.
+
+## Cara kerja singkat
+
+1. **Baca motif.** Gambar dipotong jadi jendela pada beberapa skala. Tiap jendela diklasifikasi, lalu daerah yang yakin (di atas 45%) digabung jadi satu motif per kain.
+2. **Siapkan kain.** Tiap motif dibersihkan dan dijadikan ubin yang bisa diulang.
+3. **Cari badan.** MediaPipe menemukan bahu, siku, dan pinggul.
+4. **Pasang kemeja.** Bentuk baju dihitung dari titik bahu, lalu diisi tekstur kain lengkap dengan bayangan, lipatan, kerah, dan kancing. Pria dapat saku dada, wanita dapat bentuk pinggang dan V-neck lebih dalam.
+
+## Keterbatasan
+
+- Model hanya mengenali 20 motif. Kain di luar itu bisa salah dikenali, jadi ada ambang keyakinan dan pesan "belum yakin".
+- Makna motif diambil dari `motif_info.py`. Beberapa belum punya sumber pasti dan diberi tanda agar dicek ulang.
+- Coba baju tampak paling baik pada foto depan dengan badan jelas. Pose miring, tangan menutupi badan, atau pakaian tebal bisa mengurangi ketepatan.
+
+## Tim
+Kelompok 9.
+- Hazairin (2408107010001)
+- Raisa Salsa Nabila (2408107010007)
+- Thary Nabila Jannatul Rizki (2408107010009)
