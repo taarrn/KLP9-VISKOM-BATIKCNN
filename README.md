@@ -48,3 +48,34 @@ Catatan:
 - Folder `model/` harus ada di samping `app.py`. Isinya `batik_model.keras`, `kelas.json`, dan `pose_landmarker_full.task`.
 - Kamera di browser hanya jalan lewat `localhost`. Izinkan akses kamera saat diminta.
 - Untuk coba baju, bahu sampai pinggul harus terlihat di foto. Foto tegak lurus dari depan memberi hasil terbaik.
+
+## Struktur proyek
+
+```
+app.py                server Flask dan semua alamat /api
+static/               halaman web: index.html, style.css, app.js, font, pita ikat
+inferensi.py          memuat model, membaca motif, mencari beberapa motif dalam satu gambar
+tryon.py              memasang kemeja: bentuk bahu dan lengan, beda pria dan wanita, tekstur kain
+pose.py               pembungkus MediaPipe untuk foto dan video
+kain.py               membersihkan foto kain jadi ubin motif yang bisa diulang
+motif_info.py         nama, asal, makna, dan sumber tiap motif
+latih.py              melatih model
+data_bersih.py        membersihkan dataset: gabung kelas ganda, buang duplikat
+evaluasi_lapangan.py  menguji model pada foto lapangan di luar data latih
+model/                model terlatih, laporan, dan grafik evaluasi
+data/                 data latih
+```
+
+## Melatih ulang model
+
+Dataset memakai [Batik Nusantara (Kaggle)](https://www.kaggle.com/datasets/hendryhb/batik-nusantara-batik-indonesia-dataset). Kalau tidak diberi folder lokal, `latih.py` mengunduhnya lewat `kagglehub`.
+
+```bash
+python latih.py                                    # unduh dataset, latih, simpan ke model/
+python latih.py --dataset "D:/data/batik"          # pakai folder lokal
+python latih.py --max-per-class 200 --output model_kandidat
+```
+
+Alur latih: gabung kelas ganda, buang gambar yang pikselnya identik, augmentasi saat latih, latih kepala klasifikasi (25 epoch), lalu fine-tuning lapisan atas MobileNetV2 (15 epoch) dengan label smoothing 0,1 dan bobot kelas.
+
+Untuk menguji pada foto lapangan sendiri, siapkan satu subfolder per motif, lalu jalankan `python evaluasi_lapangan.py`. Folder bernama `bukan_batik` atau `unknown` dihitung sebagai input yang seharusnya tidak dikenali.
