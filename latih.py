@@ -38,7 +38,6 @@ EPOCH_HEAD = 25
 EPOCH_FT = 15
 BUKA_LAPISAN = 20
 FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "model")
-DATASET_DEFAULT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 EXT = (".jpg", ".jpeg", ".png", ".bmp", ".webp")
 NAMA_SPLIT = {"train", "test", "val", "valid", "validation"}
 
@@ -61,7 +60,7 @@ def cari_gambar(root_dir):
     return per_kelas
 
 
-def muat_data(root_dir, maks_per_kelas=MAKS_PER_KELAS):
+def muat_data(root_dir, maks_per_kelas=MAKS_PER_KELAS, acak_split=False):
     if maks_per_kelas < 1:
         raise ValueError("maks_per_kelas harus minimal 1")
     per_kelas = cari_gambar(root_dir)
@@ -95,7 +94,7 @@ def muat_data(root_dir, maks_per_kelas=MAKS_PER_KELAS):
                     gagal_baca += 1
                     continue
                 gambar = cv2.resize(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB), (UKURAN, UKURAN))
-                rekaman.append((gambar, idx, split, p))
+                rekaman.append((gambar, idx, None if acak_split else split, p))
     print(f"[3/5] Gambar valid dimuat: {len(rekaman)}; gagal dibaca: {gagal_baca}.")
     X = np.array([r[0] for r in rekaman], np.uint8)
     y = np.array([r[1] for r in rekaman])
@@ -311,21 +310,26 @@ def simpan_salah_prediksi(y_benar, probabilitas, kelas, jalur_gambar, folder_out
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dataset", default=DATASET_DEFAULT,
-                    help=f"folder dataset lokal (default: {DATASET_DEFAULT})")
+    ap.add_argument("--dataset", help="folder dataset lokal (kalau kosong, unduh lewat kagglehub)")
     ap.add_argument("--max-per-class", type=int, default=MAKS_PER_KELAS,
                     help=f"maksimum gambar unik per kelas dan split (default: {MAKS_PER_KELAS})")
     ap.add_argument("--output", default=FOLDER, help="folder keluaran model (default: model/)")
+    ap.add_argument("--bagi-acak", action="store_true",
+                    help="abaikan folder train/val/test, bagi acak 70/15/15 per kelas (tanpa gambar kembar)")
     args = ap.parse_args()
     if args.max_per_class < 1:
         ap.error("--max-per-class harus minimal 1")
 
-    path = os.path.abspath(args.dataset)
-    if not os.path.isdir(path):
-        ap.error(f"folder dataset tidak ditemukan: {path}")
+    if args.dataset:
+        path = args.dataset
+    else:
+        import kagglehub
+        path = kagglehub.dataset_download("hendryhb/batik-nusantara-batik-indonesia-dataset")
     print("Dataset:", path)
 
-    X, y, kelas, split_data, jalur_gambar = muat_data(path, args.max_per_class)
+    X, y, kelas, split_data, jalur_gambar = muat_data(path, args.max_per_class, args.bagi_acak)
+    if args.bagi_acak:
+        print("Pembagian acak 70% latih / 15% validasi / 15% uji (folder train/val/test diabaikan).")
     idx = np.arange(len(y))
     split_resmi = {"train", "test"}.issubset(set(split_data) - {None})
     if split_resmi:

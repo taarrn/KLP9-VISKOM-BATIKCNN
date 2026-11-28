@@ -1,5 +1,3 @@
-# KLP9-VISKOM-BATIKCNN
-
 # Batik Scan
 
 Aplikasi website lokal untuk **mengenali motif batik dari foto kain** dan **mencoba kemeja berpola batik di badan** lewat foto atau kamera. Dikerjakan oleh Kelompok 9 untuk mata kuliah Visi Komputer (UAS).
@@ -17,9 +15,22 @@ Aplikasi website lokal untuk **mengenali motif batik dari foto kain** dan **menc
 | Server | Flask (Python) |
 | Tampilan | HTML, CSS, JavaScript biasa. Font Crimson Text dan DM Sans dibundel di `static/fonts` |
 
+## Dataset
+
+Sumber: [Batik Nusantara (Kaggle)](https://www.kaggle.com/datasets/hendryhb/batik-nusantara-batik-indonesia-dataset), dibagi tiga di folder `data/`.
+
+| Bagian | Jumlah gambar |
+|---|---|
+| Latih (`train`) | 1.760 |
+| Validasi (`val`) | 370 |
+| Uji (`test`) | 230 |
+| **Total** | **2.360** |
+
+Jumlah ini sebelum dibersihkan. `latih.py` menggabungkan folder kelas ganda (yang namanya hanya beda garis bawah, misalnya `JawaBarat_Megamendung` dan `Jawa_Barat_Megamendung`) dan membuang gambar yang pikselnya identik, jadi jumlah akhir yang dipakai model bisa lebih sedikit. Hasilnya terdiri dari 20 kelas motif.
+
 ## Hasil model
 
-Diuji pada 320 gambar (16 per kelas) dari 20 kelas motif.
+Angka di bawah diambil dari `model/laporan.txt` (20 kelas, 16 gambar uji per kelas).
 
 | Metrik | Nilai |
 |---|---|
@@ -95,7 +106,5 @@ Untuk menguji pada foto lapangan sendiri, siapkan satu subfolder per motif, lalu
 - Coba baju tampak paling baik pada foto depan dengan badan jelas. Pose miring, tangan menutupi badan, atau pakaian tebal bisa mengurangi ketepatan.
 
 ## Tim
-Kelompok 9.
-- Hazairin (2408107010001)
-- Raisa Salsa Nabila (2408107010007)
-- Thary Nabila Jannatul Rizki (2408107010009)
+
+Kelompok 9, Visi Komputer.
