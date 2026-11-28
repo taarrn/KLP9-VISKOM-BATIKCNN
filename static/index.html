@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batik Scan</title>
+<meta name="description" content="Kenali motif batik dari foto kain, lalu coba kemejanya di badan.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232A3E3F'/%3E%3Cpath d='M16 5l11 11-11 11L5 16z' fill='%23BF4530'/%3E%3Cpath d='M16 10l6 6-6 6-6-6z' fill='%23F6D69B'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="lompat" href="#utama">Langsung ke isi</a>
+
+<header class="atas">
+  <a class="merek" href="/" aria-label="Batik Scan, beranda">
+    <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2A3E3F"/><path d="M16 5l11 11-11 11L5 16z" fill="#BF4530"/><path d="M16 10l6 6-6 6-6-6z" fill="#F6D69B"/><rect x="14" y="14" width="4" height="4" fill="#2A3E3F"/></svg>
+    <span>Batik Scan</span>
+  </a>
+  <nav class="langkah" aria-label="Langkah">
+    <button type="button" data-tab="deteksi" aria-current="step"><b>1</b><span>Kenali motif</span></button>
+    <button type="button" data-tab="tryon"><b>2</b><span>Coba baju</span></button>
+  </nav>
+</header>
+<div class="ikat" role="presentation"></div>
+
+<main id="utama">
+
+<!-- ===================== langkah 1 ===================== -->
+<section id="hal-deteksi" class="halaman" aria-labelledby="jdl-det">
+  <div class="kolom">
+    <div class="judul">
+      <h1 id="jdl-det">Kenali motif batik dari kain</h1>
+      <p>Pilih foto kain atau arahkan kamera. Aplikasi membaca motifnya, lalu menjelaskan asal dan maknanya.</p>
+    </div>
+
+    <div class="stage" id="stage-det">
+      <button type="button" class="kosong" id="det-kosong">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4l18 18-18 18L4 22z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M22 14l8 8-8 8-8-8z" fill="currentColor"/></svg>
+        <strong>Seret foto kain ke sini</strong>
+        <span>atau klik untuk memilih dari komputer</span>
+      </button>
+      <div class="kanvas" id="det-kanvas" hidden>
+        <img id="det-img" alt="Foto kain yang sedang dibaca" hidden>
+        <video id="det-video" playsinline muted hidden></video>
+        <div class="kotak-lapis" id="det-kotak"></div>
+      </div>
+    </div>
+    <p class="notis" id="notis-det" role="status" aria-live="polite"></p>
+
+    <div class="aksi">
+      <button type="button" class="btn tepi" id="btn-gambar" disabled>Pilih foto kain</button>
+      <button type="button" class="btn teal" id="btn-kam" disabled>Nyalakan kamera</button>
+      <button type="button" class="btn tepi" id="btn-tahan" disabled>Tahan hasil</button>
+    </div>
+
+    <fieldset class="kelompok">
+      <legend>Cara membaca</legend>
+      <div class="seg" role="radiogroup">
+        <label><input type="radio" name="mode-det" value="banyak" checked><span>Banyak motif</span></label>
+        <label><input type="radio" name="mode-det" value="satu"><span>Satu motif</span></label>
+      </div>
+      <p class="bantu" id="bantu-mode">Seluruh gambar dibaca. Cocok kalau ada beberapa kain dalam satu foto.</p>
+    </fieldset>
+  </div>
+
+  <aside class="panel" aria-label="Hasil pembacaan">
+    <div class="kartu" id="hasil-kartu">
+      <div id="hasil-kosong" class="kosong-panel">
+        <p class="judul-kecil">Belum ada hasil</p>
+        <p id="hasil-pesan">Mulai dengan memilih foto kain di sebelah kiri.</p>
+      </div>
+      <div id="hasil-isi" hidden>
+        <ul class="daftar-motif" id="daftar-motif" aria-label="Motif yang ditemukan"></ul>
+        <h2 class="nama-motif" id="m-nama">-</h2>
+        <p class="asal-motif" id="m-asal"></p>
+        <div class="yakin" aria-label="Tingkat kecocokan">
+          <span class="persen" id="m-persen">0%</span>
+          <div class="meter-wrap"><span class="kecil">yakin</span><div class="meter"><i id="m-meter"></i></div></div>
+        </div>
+        <h3>Makna</h3>
+        <p id="m-makna" class="makna"></p>
+        <p class="catatan" id="m-cek" hidden>Makna motif ini belum punya sumber pasti. Cek dulu sebelum dipakai di laporan.</p>
+        <details class="rinci">
+          <summary>Sumber dan kemungkinan lain</summary>
+          <div id="m-top" class="top3"></div>
+          <p class="kecil" id="m-sumber"></p>
+        </details>
+      </div>
+    </div>
+    <button type="button" class="btn utama lebar" id="btn-ke-tryon" disabled>Coba kain ini di baju</button>
+  </aside>
+</section>
+
+<!-- ===================== langkah 2 ===================== -->
+<section id="hal-tryon" class="halaman" aria-labelledby="jdl-try" hidden>
+  <div class="kolom">
+    <div class="judul">
+      <h1 id="jdl-try">Coba kemeja dari kain pilihanmu</h1>
+      <p>Kemeja dipasang di foto atau kamera, mengikuti bahu dan lengan. Bisa untuk lebih dari satu orang.</p>
+    </div>
+
+    <div class="stage" id="stage-try">
+      <button type="button" class="kosong" id="try-kosong">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M15 6l-9 6 4 8 5-2v20h14V18l5 2 4-8-9-6c-1 3-3.500 5-7 5s-6-2-7-5z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+        <strong id="try-judul">Belum ada kain</strong>
+        <span id="try-isi">Kenali motif dulu di langkah 1.</span>
+      </button>
+      <div class="kanvas" id="try-kanvas" hidden>
+        <img id="try-img" alt="Hasil coba kemeja batik" hidden>
+      </div>
+    </div>
+    <p class="notis" id="notis-try" role="status" aria-live="polite"></p>
+
+    <div class="aksi">
+      <button type="button" class="btn tepi" id="btn-foto" disabled>Pilih foto orang</button>
+      <button type="button" class="btn teal" id="btn-kam2" disabled>Nyalakan kamera</button>
+      <button type="button" class="btn utama" id="btn-simpan" disabled>Simpan hasil</button>
+    </div>
+  </div>
+
+  <aside class="panel" aria-label="Pengaturan baju">
+    <div class="kartu">
+      <h3>Kain</h3>
+      <div class="swatch-baris" id="swatch" role="radiogroup" aria-label="Kain yang dipakai"></div>
+      <p class="nama-kain" id="kain-nama">Belum ada kain</p>
+      <p class="kecil" id="kain-ket"></p>
+      <div class="aksi rapat">
+        <button type="button" class="btn tepi kecil-btn" id="btn-kain" disabled>Pilih kain lain</button>
+        <button type="button" class="btn tepi kecil-btn" id="btn-padan" disabled>Kain padanan</button>
+      </div>
+      <div id="baris-gilir" class="kelompok-dalam" hidden>
+        <span class="label">Kain tiap orang</span>
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="gilir" value="1" checked><span>Bergantian</span></label>
+          <label><input type="radio" name="gilir" value="0"><span>Semua sama</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="kartu">
+      <h3>Potongan baju</h3>
+      <div class="kelompok-dalam">
+        <span class="label">Badan</span>
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="badan" value="pria" checked><span>Pria</span></label>
+          <label><input type="radio" name="badan" value="wanita"><span>Wanita</span></label>
+        </div>
+      </div>
+      <div class="kelompok-dalam">
+        <span class="label">Lengan</span>
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="lengan" value="pendek" checked><span>Pendek</span></label>
+          <label><input type="radio" name="lengan" value="panjang"><span>Panjang</span></label>
+        </div>
+      </div>
+      <div class="kelompok-dalam">
+        <span class="label">Motif</span>
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="gabung" value="0" checked><span>Satu motif</span></label>
+          <label><input type="radio" name="gabung" value="1"><span>Gabungan</span></label>
+        </div>
+      </div>
+      <div class="kelompok-dalam">
+        <span class="label">Jumlah orang (paling banyak)</span>
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="maks" value="1"><span>1</span></label>
+          <label><input type="radio" name="maks" value="2"><span>2</span></label>
+          <label><input type="radio" name="maks" value="3" checked><span>3</span></label>
+          <label><input type="radio" name="maks" value="4"><span>4</span></label>
+        </div>
+      </div>
+      <div class="kelompok-dalam">
+        <label class="label baris-skala" for="skala"><span>Ukuran motif</span><output id="skala-out" for="skala">100%</output></label>
+        <input type="range" id="skala" min="0.5" max="1.6" step="0.05" value="1">
+      </div>
+    </div>
+  </aside>
+</section>
+</main>
+
+<footer class="kaki">
+  <div class="ikat" role="presentation"></div>
+  <p>Model mengenali <span id="jml-motif">20</span> motif batik dari berbagai daerah. Makna motif sebaiknya dicek ke sumber sebelum dipakai.</p>
+</footer>
+
+<input type="file" id="in-gambar" accept="image/*" hidden>
+<input type="file" id="in-foto" accept="image/*" hidden>
+<input type="file" id="in-kain" accept="image/*" multiple hidden>
+<input type="file" id="in-padan" accept="image/*" hidden>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
