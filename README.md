@@ -17,7 +17,13 @@ Aplikasi website lokal untuk **mengenali motif batik dari foto kain** dan **menc
 
 ## Dataset
 
-Sumber: [Batik Nusantara (Kaggle)](https://www.kaggle.com/datasets/hendryhb/batik-nusantara-batik-indonesia-dataset), dibagi tiga di folder `data/`.
+Sumber: dua dataset dari Kaggle, digabung di folder `data/`.
+
+1. [Batik Nusantara (Batik Indonesia Dataset)](https://www.kaggle.com/datasets/hendryhb/batik-nusantara-batik-indonesia-dataset)
+2. [Motif Batik Dataset](https://www.kaggle.com/datasets/buyungsaloka/motif-batik-dataset)
+
+
+Folder `data/` berisi 2.360 gambar sebelum dibersihkan:
 
 | Bagian | Jumlah gambar |
 |---|---|
@@ -26,22 +32,23 @@ Sumber: [Batik Nusantara (Kaggle)](https://www.kaggle.com/datasets/hendryhb/bati
 | Uji (`test`) | 230 |
 | **Total** | **2.360** |
 
-Jumlah ini sebelum dibersihkan. `latih.py` menggabungkan folder kelas ganda (yang namanya hanya beda garis bawah, misalnya `JawaBarat_Megamendung` dan `Jawa_Barat_Megamendung`) dan membuang gambar yang pikselnya identik, jadi jumlah akhir yang dipakai model bisa lebih sedikit. Hasilnya terdiri dari 20 kelas motif.
+`latih.py` menggabungkan folder kelas ganda (yang namanya hanya beda garis bawah, misalnya `JawaBarat_Megamendung` dan `Jawa_Barat_Megamendung`) dan membuang gambar yang pikselnya identik, jadi jumlah akhir yang dipakai model lebih sedikit. Hasilnya 22 kelas: 19 motif daerah dan 3 kelas umum (celup, ceplok, insang). Motif Parang dari Solo dan Yogyakarta digabung jadi satu kelas.
 
 ## Hasil model
 
-Angka di bawah diambil dari `model/laporan.txt` (20 kelas, 16 gambar uji per kelas).
+Diuji pada 315 gambar uji dari 22 kelas. Angka diambil dari `model/laporan.txt`.
 
 | Metrik | Nilai |
 |---|---|
-| Akurasi uji | 92,8% |
-| Akurasi seimbang | 92,8% |
-| Akurasi validasi terbaik | 94,7% |
-| Top-3 accuracy | 97,2% |
+| Akurasi uji | 0,876 |
+| Akurasi seimbang | 0,862 |
+| Macro F1-score | 0,84 |
+| Top-3 accuracy | 0,952 |
+| Akurasi validasi terbaik | 0,904 |
 
 Laporan lengkap per kelas ada di `model/laporan.txt`, grafik latih di `model/kurva.png`, dan confusion matrix di `model/confusion_matrix.png`.
 
-**20 motif yang dikenali:** Pintu Aceh, Barong, Merak (Bali), Ondel-ondel, Megamendung, Pring, Dayak, Gajah (Lampung), Mataketeran, Pala, Lumbung, Asmat, Cendrawasih, Tifa, Parang Solo, Lontara, Rumah Minang, Boraspati, Kawung, Parang Yogyakarta.
+**22 kelas yang dikenali:** Pintu Aceh, Barong, Merak (Bali), Ondel-ondel, Megamendung, Pring, Dayak, Gajah (Lampung), Mataketeran, Pala, Lumbung, Asmat, Cendrawasih, Tifa, Parang (Solo dan Yogyakarta digabung), Lontara, Rumah Minang, Boraspati, Kawung, serta kelas umum celup, ceplok, dan insang.
 
 ## Cara menjalankan
 
@@ -80,12 +87,12 @@ data/                 data latih
 
 ## Melatih ulang model
 
-Dataset memakai [Batik Nusantara (Kaggle)](https://www.kaggle.com/datasets/hendryhb/batik-nusantara-batik-indonesia-dataset). Kalau tidak diberi folder lokal, `latih.py` mengunduhnya lewat `kagglehub`.
+Taruh dataset di folder `data/` (satu subfolder per kelas). Kalau `--dataset` tidak diisi, `latih.py` mengunduh dataset Batik Nusantara dari Kaggle lewat `kagglehub`, bukan memakai folder `data/`.
 
 ```bash
-python latih.py                                    # unduh dataset, latih, simpan ke model/
-python latih.py --dataset "D:/data/batik"          # pakai folder lokal
-python latih.py --max-per-class 200 --output model_kandidat
+python latih.py --dataset data                     # latih dari folder data/, pakai pembagian folder train/val/test
+python latih.py --dataset data --bagi-acak         # abaikan folder, bagi acak 70/15/15 per kelas
+python latih.py --dataset data --max-per-class 200 --output model_kandidat
 ```
 
 Alur latih: gabung kelas ganda, buang gambar yang pikselnya identik, augmentasi saat latih, latih kepala klasifikasi (25 epoch), lalu fine-tuning lapisan atas MobileNetV2 (15 epoch) dengan label smoothing 0,1 dan bobot kelas.
@@ -101,10 +108,14 @@ Untuk menguji pada foto lapangan sendiri, siapkan satu subfolder per motif, lalu
 
 ## Keterbatasan
 
-- Model hanya mengenali 20 motif. Kain di luar itu bisa salah dikenali, jadi ada ambang keyakinan dan pesan "belum yakin".
-- Makna motif diambil dari `motif_info.py`. Beberapa belum punya sumber pasti dan diberi tanda agar dicek ulang.
+- Model hanya mengenali 22 kelas. Kain di luar itu bisa salah dikenali, jadi ada ambang keyakinan dan pesan "belum yakin".
+- Makna motif diambil dari `motif_info.py`. Beberapa belum punya sumber pasti dan diberi tanda agar dicek ulang. Kelas umum (celup, ceplok, insang) belum punya keterangan asal dan makna, jadi aplikasi hanya menampilkan namanya.
 - Coba baju tampak paling baik pada foto depan dengan badan jelas. Pose miring, tangan menutupi badan, atau pakaian tebal bisa mengurangi ketepatan.
 
-## Tim
+## Kelompok 9
 
-Kelompok 9, Visi Komputer.
+| Nama | NPM |
+|---|---|
+| Hazairin | 2408107010001 |
+| Raisa Salsa Nabila | 2408107010007 |
+| Thary Nabila Jannatul Rizki | 2408107010009 |
